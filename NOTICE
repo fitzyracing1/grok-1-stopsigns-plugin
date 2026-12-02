@@ -1,0 +1,21 @@
+grok-1-stopsigns-plugin
+Copyright 2026 fitzyracing1
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software from Grok-1 (https://github.com/xai-org/grok-1),
+Copyright 2024 X.AI Corp., licensed under the Apache License, Version 2.0.
+Grok-1's model.py, checkpoint.py and tokenizer.model are vendored unchanged in
+src/grok1_stopsigns_mcp/_vendor/grok1/, together with stop_signs.py and runners.py
+from fitzyracing1/grok-1-stopsigns (https://github.com/fitzyracing1/grok-1-stopsigns,
+commit 82a1f0fe1c98ce93d6b4f28d342b7dc59f334195), Copyright 2026 fitzyracing1,
+Apache License 2.0. That folder keeps its own LICENSE.txt and NOTICE. The Grok-1
+model weights are not included and remain under their own license.
+
+The stop-sign policies and the walk/drive loop come from fitzyracing1/stopsigns
+(https://github.com/fitzyracing1/stopsigns), Copyright (c) 2026 fitzyracing1,
+MIT License. The optional "hf" backend installs that package from GitHub, pinned
+to commit ddf8c28cfb3f33034e39947623e2ac0cc1683fa6.
+
+"Grok" and "xAI" are trademarks of X.AI Corp. This plugin is an independent project
+and is not made, endorsed or verified by xAI.

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok1-stopsigns-mcp"
+version = "0.1.0"
+description = "MCP server for Grok-1 stop-sign speculative decoding: a small model drafts, Grok-1 checks at stop signs, output stays identical to greedy."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "src/grok1_stopsigns_mcp/_vendor/grok1/LICENSE.txt", "src/grok1_stopsigns_mcp/_vendor/grok1/NOTICE"]
+authors = [{ name = "fitzyracing1" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "mcp>=1.12,<2",
+  "dm_haiku==0.0.12",
+  "jax[cpu]==0.4.25",
+  "numpy==1.26.4",
+  "sentencepiece==0.2.0",
+]
+
+[project.optional-dependencies]
+hf = [
+  "torch>=2.1",
+  "transformers>=4.40",
+  "stopsigns @ git+https://github.com/fitzyracing1/stopsigns@ddf8c28cfb3f33034e39947623e2ac0cc1683fa6",
+]
+test = ["pytest>=7", "anyio"]
+
+[project.scripts]
+grok1-stopsigns-mcp = "grok1_stopsigns_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/fitzyracing1/grok-1-stopsigns-plugin"
+Repository = "https://github.com/fitzyracing1/grok-1-stopsigns-plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grok1_stopsigns_mcp = ["_vendor/grok1/*.py", "_vendor/grok1/tokenizer.model", "_vendor/grok1/LICENSE.txt", "_vendor/grok1/NOTICE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
