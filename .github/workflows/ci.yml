@@ -1,0 +1,53 @@
+name: CI (CPU)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mcp-grok1-tiny:
+    name: MCP server + grok1-tiny (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[test]"
+      - name: Validate manifests
+        run: |
+          python - <<'PY'
+          import json, os
+          for p in [".cursor-plugin/plugin.json", ".grok-plugin/plugin.json", "mcp.json", ".mcp.json"]:
+              json.load(open(p))
+          m = json.load(open(".cursor-plugin/plugin.json"))
+          assert m["name"] == "grok-1-stopsigns" and os.path.exists(m["logo"])
+          assert os.path.exists("assets/logo.png")
+          print("manifests ok")
+          PY
+      - name: Tests (stdio + streamable HTTP, lossless)
+        run: python -m pytest -v
+
+  hf-backend:
+    name: hf backend (CPU, tiny-gpt2 -> distilgpt2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[hf,test]"
+      - name: Test hf backend
+        run: python -m pytest -v -k hf_backend

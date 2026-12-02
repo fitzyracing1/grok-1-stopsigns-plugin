@@ -1,0 +1,15 @@
+grok-1-stopsigns
+Copyright 2026 fitzyracing1
+
+This product is a modified copy of Grok-1 (https://github.com/xai-org/grok-1),
+Copyright 2024 X.AI Corp., licensed under the Apache License, Version 2.0
+(see LICENSE.txt). The Grok-1 model code and weights remain under that license.
+
+Modifications: added stop_signs.py, bench_stop_signs.py, run_stop_signs.py,
+tests/, requirements-cpu.txt, a CPU CI workflow, a README section, and a
+make_stop_sign_models() helper appended to runners.py. Grok-1's model.py,
+checkpoint.py and tokenizer.model are unchanged.
+
+The stop-sign policies and the walk/drive loop are ported from
+https://github.com/fitzyracing1/stopsigns, Copyright (c) 2026 fitzyracing1,
+released under the MIT License.

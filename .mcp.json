@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "grok1-stopsigns": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--python",
+        "3.11",
+        "grok1-stopsigns-mcp"
+      ]
+    }
+  }
+}

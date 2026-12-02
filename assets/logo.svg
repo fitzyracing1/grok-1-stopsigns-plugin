@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Grok-1 Stop Signs</title>
+  <rect width="512" height="512" fill="#0E1116"/>
+  <polygon points="394.6,293.4 313.4,374.6 198.6,374.6 117.4,293.4 117.4,178.6 198.6,97.4 313.4,97.4 394.6,178.6" fill="#FFFFFF"/>
+  <polygon points="378.0,286.5 306.5,358.0 205.5,358.0 134.0,286.5 134.0,185.5 205.5,114.0 306.5,114.0 378.0,185.5" fill="#D7263D"/>
+  <text x="256" y="268" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-weight="700" font-size="92" fill="#FFFFFF">G-1</text>
+  <g fill="#FFFFFF">
+    <rect x="96" y="420" width="56" height="22" rx="11" opacity="0.45"/>
+    <rect x="168" y="420" width="56" height="22" rx="11" opacity="0.6"/>
+    <rect x="240" y="420" width="56" height="22" rx="11" opacity="0.75"/>
+    <rect x="312" y="420" width="56" height="22" rx="11" opacity="0.9"/>
+  </g>
+  <rect x="384" y="412" width="38" height="38" rx="6" fill="#D7263D"/>
+</svg>

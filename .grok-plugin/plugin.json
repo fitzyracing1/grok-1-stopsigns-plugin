@@ -1,0 +1,18 @@
+{
+  "name": "grok-1-stopsigns",
+  "version": "0.1.0",
+  "description": "Grok-1 with stop signs: a small model drafts words and Grok-1 checks them in one pass at each stop sign, so the big model runs fewer times and the output stays identical to plain greedy. Includes a CPU demo backend that needs no sign-in.",
+  "author": {
+    "name": "fitzyracing1"
+  },
+  "homepage": "https://github.com/fitzyracing1/grok-1-stopsigns-plugin",
+  "repository": "https://github.com/fitzyracing1/grok-1-stopsigns-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "grok-1",
+    "grok-1 stop signs",
+    "stop-sign decoding",
+    "grok-1 speculative decoding"
+  ],
+  "logo": "assets/logo.svg"
+}
